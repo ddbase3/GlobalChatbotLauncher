@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<title>GlobalChatbotLauncher WordPress admin bar integration smoke test</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="../src/styles/globalchatbotlauncher.css">
+	<link rel="stylesheet" href="../../../assets/globalchatbotlauncher/styles/globalchatbotlauncher.css">
 	<style>
 		#wpadminbar { position: fixed; z-index: 99999; top: 0; left: 0; width: 100%; min-width: 600px; height: 32px; background: #1d2327; }
 		body { margin: 0; }
@@ -12,7 +12,7 @@
 </head>
 <body>
 	<div id="wpadminbar">WordPress administration bar</div>
-	<div data-base3-global-chatbot-launcher hidden
+	<div data-base3-global-chatbot-launcher data-mode-menu-label="Window mode" data-preferences-label="Preferences" data-resize-label="Resize" data-preference-resizable-overlay-label="Resize overlay" data-preference-resizable-modal-label="Resize dialog" data-preference-resizable-docked-label="Resize sidebar" data-preference-remember-last-mode-label="Remember mode" data-preference-reopen-overlay-label="Reopen overlay" data-preference-reopen-docked-label="Reopen sidebar" data-mode-fullscreen-label="Fullscreen" data-mode-cover-label="Full window" data-mode-docked-label="Sidebar" data-mode-modal-label="Dialog" data-mode-overlay-label="Window" hidden
 		data-ajax-url="./fake-chatbot"
 		data-dock-target="body"
 		data-dock-header-target="#wpadminbar"
@@ -27,7 +27,7 @@
 	<script>
 		window.fetch = async () => new Response('<div>Chatbot test</div>', { status: 200, headers: { 'Content-Type': 'text/html' } });
 	</script>
-	<script type="module" src="../src/index.js"></script>
+	<script type="module" src="../../../assets/globalchatbotlauncher/index.js"></script>
 	<script>
 		window.addEventListener('load', () => setTimeout(() => {
 			const button = document.getElementById('base3-chatbot-fab');
@@ -39,6 +39,8 @@
 			button.click();
 			setTimeout(() => {
 				const panel = document.getElementById('base3-chatbot-panel');
+				panel.querySelector('#base3-chatbot-mode-menu').click();
+				panel.querySelector('[data-chatbot-mode="docked"]').click();
 				const topRight = document.elementFromPoint(window.innerWidth - 12, 12);
 				const overBar = topRight === panel || panel.contains(topRight);
 				const resizedBar = bar.style.width === 'auto' && parseInt(bar.style.right, 10) > 0;

@@ -9,12 +9,19 @@ Run `../../deploy-global-chatbot-launcher.sh` after editing the source. The
 published tree is an exact copy of the source tree.
 
 Embed a hidden element with `data-base3-global-chatbot-launcher`, the render URL,
-configuration identity, translated labels and window options. Then load
+configuration identity and translated labels. Then load
 `index.js` as a module and the CSS using the host's `IAssetResolver`.
 
 The host alone decides visibility and builds its own BASE3 chatbot render URL.
 The module does not interact with authorization, chatbot services or storage
-other than browser session/local storage for window state and dimensions.
+other than browser session/local storage for window state, preferences and dimensions.
+All five modes remain selectable. The six preferences default to enabled and are
+editable in the mode dropdown under a personal preferences section. The section
+starts collapsed each time the dropdown opens; expansion is not persisted.
+The browser stores the six preferences under the existing
+identity prefix plus `:preferences`. No SettingsStore data is consulted.
+The module imports the shared ModularDropdown public asset alongside the launcher;
+serve both sibling directories and run the tests against the deployed assets.
 
 When a window mode enables resizing, the resize grip supports both pointer dragging
 and keyboard arrow keys. Hold Shift for larger keyboard increments.
@@ -42,3 +49,10 @@ scrollbar at the sidebar boundary. The original document scroll position and
 inline layout styles are restored on close or mode change. Host-specific
 footer layout rules remain with the host. Other dock targets retain their
 existing resizing behavior.
+
+## Regression tests
+
+Run `npm test` and `python3 tests/preferences-browser-test.py` from this directory
+after deploying both libraries. The Chromium test uses real DOM, CSS and input
+interactions with fixture fetch/storage and a stubbed fullscreen request; actual
+host navigation, browser fullscreen and native host layout need integration tests.
