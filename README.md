@@ -30,6 +30,10 @@ The host may supply formatted branding through `data-header-title`. Only
 `strong`, `b`, `em`, `i` and `br` are inserted into the live title element;
 all attributes are removed, and scripts/styles are discarded.
 
+The rendered chatbot section fills the available panel body height in all modes.
+The scope is limited to the launcher's direct chatbot child; ordinary host embeds
+keep their own height.
+
 ## Docked host headers
 
 A host may supply `data-dock-header-target` for a fixed header that must end

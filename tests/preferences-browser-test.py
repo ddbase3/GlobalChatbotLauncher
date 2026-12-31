@@ -23,7 +23,7 @@ def fixture(copy, storage):
 	imports = {}
 	for root, name in [(launcher, 'globalchatbotlauncher'), (dropdown, 'modulardropdown')]:
 		for file in root.rglob('*.js'):
-			source = re.sub(r"(['\"])(\.{1,2}/[^'\"\n]+\.js)\1", lambda m: m[1] + 'test/' + ('modulardropdown/' + m[2].split('modulardropdown/', 1)[1] if 'modulardropdown/' in m[2] else name + '/' + (file.parent / m[2]).resolve().relative_to(root).as_posix()) + m[1], file.read_text())
+			source = re.sub(r"(['\"])(\.{1,2}/[^'\"\n]+\.js)(?:\?build=[a-z0-9-]+)?\1", lambda m: m[1] + 'test/' + ('modulardropdown/' + m[2].split('modulardropdown/', 1)[1] if 'modulardropdown/' in m[2] else name + '/' + (file.parent / m[2]).resolve().relative_to(root).as_posix()) + m[1], file.read_text())
 			imports['test/' + name + '/' + file.relative_to(root).as_posix()] = data(source)
 	css = (launcher / 'styles/globalchatbotlauncher.css').read_text().replace('@import url("../../modulardropdown/styles/modulardropdown.css");', (dropdown / 'styles/modulardropdown.css').read_text())
 	attrs = ' '.join('data-mode-' + mode + '-label="' + mode + '" data-mode-' + mode + '-enabled="0"' for mode in modes)
